@@ -1,11 +1,60 @@
 .formulario {
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  max-width: 400px;
+  /* gap: 16px;
+  max-width: 400px; */
   margin: 0 auto;
 }
 
 .campo {
   width: 100%;
+}
+
+.calculator-layout {
+  display: flex;
+  flex: 1; /* Ocupar todo el espacio disponible */
+  height: calc(100vh - 64px); /* Altura completa menos la toolbar */
+  padding: 16px;
+  gap: 16px;
+  box-sizing: border-box;
+
+  .column {
+    background: #fff;
+    border-radius: 8px;
+    padding: 16px;
+    flex: 1; /* Ambas columnas ocupan el mismo ancho */
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    overflow: auto; /* Si el contenido crece, scroll interno */
+  }
+
+  .full-width {
+    width: 100%;
+  }
+
+  /* En pantallas pequeñas se apila en 1 columna */
+  @media (max-width: 768px) {
+    flex-direction: column;
+    height: auto; /* Que crezca con el contenido */
+  }
+}
+
+.result-box {
+  background: #f5f5f5;
+  padding: 12px;
+  border-radius: 6px;
+}
+.plan-form {
+  display: grid;
+  gap: 16px;
+  max-width: 400px;
+  margin-bottom: 24px;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.result-table {
+  max-width: 600px;
+  overflow-x: auto;
 }

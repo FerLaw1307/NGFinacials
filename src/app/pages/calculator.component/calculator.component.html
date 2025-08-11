@@ -1,37 +1,57 @@
-<form [formGroup]="form" class="formulario">
-  <!-- Campo de moneda -->
-  <mat-form-field appearance="outline" class="campo">
-    <mat-label>Monto</mat-label>
-    <span matPrefix>$&nbsp;</span>
-    <input
-      matInput
-      type="number"
-      formControlName="monto"
-      placeholder="Ingrese el monto"
-    />
-  </mat-form-field>
+<div class="calculator-layout">
+  <div class="column left-column">
+    <!-- Contenido columna izquierda -->
+    <h2>Crear plan de ahorro</h2>
+    <form (ngSubmit)="generar()" #formCalc="ngForm" class="plan-form">
+      <mat-form-field appearance="outline">
+        <mat-label>Monto</mat-label>
+        <input matInput type="number" [(ngModel)]="montoTotal" [ngModelOptions]="{standalone: true}" />
+      </mat-form-field>
 
-  <!-- Campo de fecha -->
-  <mat-form-field appearance="outline" class="campo">
-    <mat-label>Fecha</mat-label>
-    <input matInput [matDatepicker]="picker" formControlName="fecha" />
-    <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
-    <mat-datepicker #picker></mat-datepicker>
-  </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Número de pagos</mat-label>
+        <input matInput type="number" [(ngModel)]="numeroPagos" [ngModelOptions]="{standalone: true}"/>
+      </mat-form-field>
 
-  <!-- Campo de porcentaje -->
-  <mat-form-field appearance="outline" class="campo">
-    <mat-label>Porcentaje</mat-label>
-    <input
-      matInput
-      type="number"
-      formControlName="porcentaje"
-      placeholder="0"
-    />
-    <span matSuffix>%</span>
-  </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Periodicidad</mat-label>
+        <mat-select [(ngModel)]="periodicidad">
+          <mat-option value="semanal">Semanal</mat-option>
+          <mat-option value="quincenal">Quincenal</mat-option>
+          <mat-option value="mensual">Mensual</mat-option>
+          <mat-option value="anual">Anual</mat-option>
+        </mat-select>
+      </mat-form-field>
 
-  <div class="example-button-row">
-    <button matButton="elevated">Calcular</button>
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Fecha de inicio</mat-label>
+        <input
+          matInput
+          [matDatepicker]="picker"
+          name="fechaInicio"
+          [(ngModel)]="fechaInicio" [ngModelOptions]="{standalone: true}"
+          required
+        />
+        <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+        <mat-datepicker #picker></mat-datepicker>
+      </mat-form-field>
+
+      <button
+        mat-raised-button
+        color="primary"
+        class="full-width"
+        type="submit"
+      >
+        Generar plan de pagos
+      </button>
+    </form>
   </div>
-</form>
+
+  <div class="column right-column">
+    <!-- Contenido columna derecha -->
+    <h2>Resultados</h2>
+    <div class="result-box">
+      <p>Resultado: <strong>123</strong></p>
+    </div>
+  </div>
+</div>

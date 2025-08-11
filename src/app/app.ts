@@ -1,13 +1,14 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet, RouterLink } from '@angular/router';
+import { Component } from '@angular/core';
+import { RouterLink, RouterOutlet } from '@angular/router';
+import { CommonModule } from '@angular/common';
 
-//Angular Material
-import { MatSidenavModule } from '@angular/material/sidenav';
+// Angular Material
 import { MatToolbarModule } from '@angular/material/toolbar';
+import { MatSidenavModule } from '@angular/material/sidenav';
 import { MatIconModule } from '@angular/material/icon';
-import { MatButtonModule } from '@angular/material/button';
 import { MatListModule } from '@angular/material/list';
-import { MatNativeDateModule } from '@angular/material/core';
+import { MatButtonModule } from '@angular/material/button';
+import { BreakpointObserver, LayoutModule } from '@angular/cdk/layout';
 
 
 @Component({
@@ -16,16 +17,24 @@ import { MatNativeDateModule } from '@angular/material/core';
   imports: [
     RouterOutlet,
     RouterLink,
-    MatSidenavModule,
+    CommonModule,
+    RouterOutlet,
+    LayoutModule,
     MatToolbarModule,
+    MatSidenavModule,
     MatIconModule,
-    MatButtonModule,
     MatListModule,
-    MatNativeDateModule,
+    MatButtonModule
   ],
   templateUrl: './app.html',
   styleUrl: './app.css',
 })
 export class App {
-  protected readonly title = signal('NgFinancial');
+  isLargeScreen = false;
+
+  constructor(private breakpointObserver: BreakpointObserver) {
+    this.breakpointObserver.observe(['(min-width: 768px)']).subscribe(result => {
+      this.isLargeScreen = result.matches;
+    });
+  }
 }

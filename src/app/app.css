@@ -1,41 +1,15 @@
-.sidenav-container {
-  height: 100vh;
-}
+.app-container {
+      height: 100vh;
+    }
 
-.sidenav {
-  width: 220px;
-}
+    .app-sidenav {
+      width: 250px;
+    }
 
-.toolbar {
-  position: sticky;
-  top: 0;
-  z-index: 1000;
-}
+    .menu-button {
+      margin-right: 8px;
+    }
 
-.logo {
-  font-weight: bold;
-  font-size: 20px;
-}
-
-.spacer {
-  flex: 1 1 auto;
-}
-
-.main-content {
-  padding: 16px;
-}
-
-/* Responsive: ocultar menú lateral en pantallas pequeñas */
-@media (max-width: 768px) {
-  .sidenav {
-    width: 100%;
-  }
-
-  .hide-desktop {
-    display: inline-flex;
-  }
-
-  mat-sidenav {
-    mode: over;
-  }
-}
+    .app-main {
+      padding: 16px;
+    }
