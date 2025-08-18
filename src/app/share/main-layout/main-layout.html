@@ -1,0 +1,56 @@
+<mat-drawer-container class="app-container">
+  <mat-drawer #drawer>
+    <mat-toolbar class="side-menu" color="accent">Menú</mat-toolbar>
+
+    <mat-list>
+      <mat-list-item>
+        Inicio
+      </mat-list-item>
+      <mat-list-item>
+        Finanzas
+      </mat-list-item>
+      <mat-list-item>
+        Planes
+      </mat-list-item>
+    </mat-list>
+  </mat-drawer>
+  <mat-drawer-content>
+    <mat-toolbar color="accent">
+      <button color="accent"
+        matIconButton
+        (click)="drawer.toggle()"
+        class="example-icon"
+        aria-label="Example icon-button with menu icon"
+      >
+        <mat-icon>menu</mat-icon>
+      </button>
+      <span>My App</span>
+      <span class="example-spacer"></span>
+      <button
+        matIconButton
+        class="example-icon favorite-icon"
+        aria-label="Example icon-button with heart icon"
+      >
+        <mat-icon>favorite</mat-icon>
+      </button>
+      <button
+        matIconButton
+        class="example-icon"
+        aria-label="Example icon-button with share icon"
+      >
+        <mat-icon>share</mat-icon>
+      </button>
+    </mat-toolbar>
+
+    <!-- <button
+      matMiniFab
+      (click)="drawer.toggle()"
+      aria-label="Example icon button with a menu icon"
+    >
+      <mat-icon>menu</mat-icon>
+    </button>
+    <button matButton="elevated" (click)="drawer.toggle()">
+      Toggle drawer
+    </button> -->
+  </mat-drawer-content>
+</mat-drawer-container>

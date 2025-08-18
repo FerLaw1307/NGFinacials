@@ -1,15 +1,30 @@
+body{
+  margin: -8px! important;
+}
 .app-container {
-      height: 100vh;
-    }
+  height: 100vh;
+}
 
-    .app-sidenav {
-      width: 250px;
-    }
+.app-toolbar {
+  display: flex;
+  align-items: center;
+}
 
-    .menu-button {
-      margin-right: 8px;
-    }
+.flex-spacer {
+  flex: 1 1 auto;
+}
 
-    .app-main {
-      padding: 16px;
-    }
+.search-field {
+  max-width: 250px;
+  margin-right: 1rem;
+}
+
+.app-content {
+  padding: 1rem;
+}
+.example-spacer {
+  flex: 1 1 auto;
+}
+.side-menu{
+    min-width: 250px;
+}

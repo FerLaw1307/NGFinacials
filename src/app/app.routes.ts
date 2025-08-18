@@ -7,7 +7,7 @@ import { Settings } from './pages/settings/settings';
 import { CalculatorComponent } from './pages/calculator.component/calculator.component';
 
 export const routes: Routes = [
-  { path: 'dashboard', component: Dashboard },
+  { path: 'inicio', component: Dashboard },
   { path: 'profile', component: Profile },
   { path: 'settings', component: Settings },
   { path: 'calculator', component: CalculatorComponent },
