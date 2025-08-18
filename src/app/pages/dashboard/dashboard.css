@@ -1,0 +1,32 @@
+.card-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.indicator-card {
+  flex: 1 1 200px;
+  text-align: center;
+  padding: 1rem;
+  border-radius: 12px;
+
+  .indicator-title {
+    font-size: 1rem;
+    color: rgba(0, 0, 0, 0.6);
+    margin-bottom: 0.5rem;
+  }
+
+  .indicator-value {
+    font-size: 2rem;
+    font-weight: bold;
+    color: var(--mat-primary);
+  }
+}
+
+.indicator-card.accent .indicator-value {
+  color: var(--mat-accent);
+}
+
+.indicator-card.warn .indicator-value {
+  color: var(--mat-warn);
+}
